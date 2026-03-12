@@ -214,9 +214,91 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 /* Smooth transition on theme switch */
 html{transition:background-color .3s}
 body,main,.topbar,.bottom-nav,.card,.modal,.scard{transition:background-color .3s,border-color .3s,color .2s}
+
+/* ===== SPLASH SCREEN ===== */
+#splash{position:fixed;inset:0;z-index:9999;background:#0a0f1e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;pointer-events:none;transition:opacity .5s ease,transform .5s ease}
+#splash.hide{opacity:0;transform:scale(1.04);pointer-events:none}
+.splash-logo{font-size:72px;animation:splashBounce .7s cubic-bezier(.34,1.56,.64,1) .1s both}
+.splash-title{font-family:var(--font);font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--accent),#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:splashFadeUp .5s ease .35s both;margin-top:8px}
+.splash-sub{font-family:var(--mono);font-size:.75rem;color:rgba(136,153,187,.7);letter-spacing:2px;text-transform:uppercase;animation:splashFadeUp .5s ease .5s both;margin-top:4px}
+.splash-bar{width:160px;height:3px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:40px;animation:splashFadeUp .4s ease .55s both}
+.splash-fill{height:100%;background:linear-gradient(90deg,var(--accent),#a78bfa);border-radius:3px;animation:splashLoad 1.3s cubic-bezier(.4,0,.2,1) .6s both}
+@keyframes splashBounce{from{opacity:0;transform:scale(.4) rotate(-10deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes splashFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes splashLoad{from{width:0}to{width:100%}}
+.splash-dots{display:flex;gap:6px;margin-top:14px;animation:splashFadeUp .4s ease .6s both}
+.splash-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.3;animation:splashDot 1.2s ease infinite}
+.splash-dot:nth-child(2){animation-delay:.2s}.splash-dot:nth-child(3){animation-delay:.4s}
+@keyframes splashDot{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+
+/* ===== CORES MAIS VIVAS NOS SERVIÇOS (modo escuro + claro) ===== */
+/* Calendário mensal — cores mais saturadas */
+.cd-normal{background:rgba(16,185,129,.38);color:#34d399;border-color:rgba(52,211,153,.5)}
+.cd-extra{background:rgba(59,130,246,.38);color:#60a5fa;border-color:rgba(96,165,250,.5)}
+.cd-falta{background:rgba(245,158,11,.42);color:#fbbf24;border-color:rgba(251,191,36,.55)}
+.cd-ferias{background:rgba(139,92,246,.38);color:#c084fc;border-color:rgba(192,132,252,.5)}
+.cd-ne{background:linear-gradient(135deg,rgba(16,185,129,.5) 50%,rgba(59,130,246,.5) 50%);color:#fff;border-color:rgba(255,255,255,.2)}
+/* Mini calendário — cores mais vivas */
+.md-normal{background:rgba(16,185,129,.38);color:#34d399}
+.md-extra{background:rgba(59,130,246,.38);color:#60a5fa}
+.md-falta{background:rgba(245,158,11,.45);color:#fbbf24}
+.md-ferias{background:rgba(139,92,246,.38);color:#c084fc}
+.md-ne{background:linear-gradient(135deg,rgba(16,185,129,.5) 50%,rgba(59,130,246,.5) 50%);color:#fff}
+/* Badges */
+.tb-normal{background:rgba(16,185,129,.25);color:#34d399;border:1px solid rgba(52,211,153,.35)}
+.tb-extra{background:rgba(59,130,246,.25);color:#60a5fa;border:1px solid rgba(96,165,250,.35)}
+.tb-falta{background:rgba(245,158,11,.28);color:#fbbf24;border:1px solid rgba(251,191,36,.4)}
+.tb-ferias{background:rgba(139,92,246,.25);color:#c084fc;border:1px solid rgba(192,132,252,.35)}
+/* Ícones dos cards de lista */
+.sci-normal{background:rgba(16,185,129,.22)}.sci-extra{background:rgba(59,130,246,.22)}.sci-falta{background:rgba(245,158,11,.22)}.sci-ferias{background:rgba(139,92,246,.22)}
+
+/* ===== MODO CLARO — cores ainda mais visíveis ===== */
+[data-theme="light"] .cd-normal{background:rgba(16,185,129,.28);color:#059669;border-color:rgba(5,150,105,.5)}
+[data-theme="light"] .cd-extra{background:rgba(37,99,235,.25);color:#1d4ed8;border-color:rgba(29,78,216,.45)}
+[data-theme="light"] .cd-falta{background:rgba(217,119,6,.28);color:#b45309;border-color:rgba(180,83,9,.5)}
+[data-theme="light"] .cd-ferias{background:rgba(124,58,237,.25);color:#6d28d9;border-color:rgba(109,40,217,.45)}
+[data-theme="light"] .cd-ne{background:linear-gradient(135deg,rgba(5,150,105,.35) 50%,rgba(29,78,216,.35) 50%);color:#1a2540;border-color:rgba(0,0,0,.2)}
+[data-theme="light"] .cd-f{background:rgba(0,0,0,.04);color:var(--text2);border-color:rgba(0,0,0,.07)}
+[data-theme="light"] .md-normal{background:rgba(16,185,129,.3);color:#047857}
+[data-theme="light"] .md-extra{background:rgba(37,99,235,.25);color:#1e40af}
+[data-theme="light"] .md-falta{background:rgba(217,119,6,.3);color:#92400e}
+[data-theme="light"] .md-ferias{background:rgba(124,58,237,.25);color:#5b21b6}
+[data-theme="light"] .md-ne{background:linear-gradient(135deg,rgba(5,150,105,.4) 50%,rgba(29,78,216,.4) 50%);color:#1a2540}
+[data-theme="light"] .md-f{background:rgba(0,0,0,.05);color:var(--text2)}
+[data-theme="light"] .tb-normal{background:rgba(16,185,129,.18);color:#047857;border:1px solid rgba(5,150,105,.4)}
+[data-theme="light"] .tb-extra{background:rgba(37,99,235,.15);color:#1e40af;border:1px solid rgba(29,78,216,.35)}
+[data-theme="light"] .tb-falta{background:rgba(217,119,6,.18);color:#92400e;border:1px solid rgba(180,83,9,.35)}
+[data-theme="light"] .tb-ferias{background:rgba(124,58,237,.18);color:#5b21b6;border:1px solid rgba(109,40,217,.35)}
+[data-theme="light"] .wkc-normal{border-left-color:#059669}[data-theme="light"] .wkc-extra{border-left-color:#2563eb}
+[data-theme="light"] .wkc-falta{border-left-color:#d97706}[data-theme="light"] .wkc-ferias{border-left-color:#7c3aed}
+[data-theme="light"] .sc-normal{border-left-color:#059669}[data-theme="light"] .sc-extra{border-left-color:#2563eb}
+[data-theme="light"] .sc-falta{border-left-color:#d97706}[data-theme="light"] .sc-ferias{border-left-color:#7c3aed}
+[data-theme="light"] .sci-normal{background:rgba(5,150,105,.15)}[data-theme="light"] .sci-extra{background:rgba(37,99,235,.15)}
+[data-theme="light"] .sci-falta{background:rgba(217,119,6,.15)}[data-theme="light"] .sci-ferias{background:rgba(124,58,237,.15)}
+[data-theme="light"] .typo.s-normal{border-color:#059669;color:#047857;background:rgba(16,185,129,.12)}
+[data-theme="light"] .typo.s-extra{border-color:#2563eb;color:#1e40af;background:rgba(37,99,235,.1)}
+[data-theme="light"] .typo.s-falta{border-color:#d97706;color:#92400e;background:rgba(217,119,6,.1)}
+[data-theme="light"] .typo.s-ferias{border-color:#7c3aed;color:#5b21b6;background:rgba(124,58,237,.1)}
+
+/* ===== BOTÃO SAIR ===== */
+.btn-sair{display:flex;align-items:center;gap:12px;padding:14px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:10px;cursor:pointer;transition:all .2s;width:100%;text-align:left;font-family:var(--font);margin-bottom:8px;color:var(--danger)}
+.btn-sair:hover{background:rgba(239,68,68,.18);border-color:var(--danger);transform:translateX(2px)}
+.btn-sair .bkico{font-size:22px;flex-shrink:0}.btn-sair .bktit{font-size:13px;font-weight:700}.btn-sair .bkdesc{font-size:11px;opacity:.75;margin-top:2px}
 </style>
 </head>
 <body>
+<!-- ===== SPLASH SCREEN ===== -->
+<div id="splash">
+  <div class="splash-logo">📅</div>
+  <div class="splash-title">Escala v5</div>
+  <div class="splash-sub">Gestão de Serviços</div>
+  <div class="splash-bar"><div class="splash-fill"></div></div>
+  <div class="splash-dots">
+    <div class="splash-dot"></div>
+    <div class="splash-dot"></div>
+    <div class="splash-dot"></div>
+  </div>
+</div>
 <header class="topbar">
   <div class="topbar-title">📅 Escala v5</div>
   <div class="topbar-actions">
@@ -497,6 +579,15 @@ body,main,.topbar,.bottom-nav,.card,.modal,.scard{transition:background-color .3
       Dados salvos localmente<br>
       <span style="color:var(--accent)">Swipe para mudar meses no calendario</span>
     </div>
+  </div>
+  <div class="card">
+    <div class="card-title">🚪 Sair do Aplicativo</div>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.6">Os seus dados ficam salvos localmente. Ao sair, a tela será fechada ou redirecionada.</p>
+    <button class="btn-sair" onclick="sairApp()">
+      <span class="bkico">🚪</span>
+      <div class="bkinfo"><div class="bktit">Sair</div><div class="bkdesc">Fechar o aplicativo</div></div>
+      <span class="bkarr" style="color:var(--danger);font-size:16px">›</span>
+    </button>
   </div>
 </div>
 
@@ -942,7 +1033,43 @@ function agendarNotif(){
 }
 
 // ===== INIT =====
-window.addEventListener('DOMContentLoaded',load);
+window.addEventListener('DOMContentLoaded',()=>{
+  // Adaptar splash ao tema salvo
+  const tema=localStorage.getItem('theme');
+  const splash=document.getElementById('splash');
+  if(tema==='light'){
+    splash.style.background='#f0f4f8';
+    const sub=splash.querySelector('.splash-sub');
+    if(sub)sub.style.color='rgba(85,112,160,.7)';
+  }
+  // Mostrar splash e depois esconder
+  setTimeout(()=>{
+    splash.classList.add('hide');
+    setTimeout(()=>{ splash.style.display='none'; },550);
+  },1800);
+  load();
+});
+
+// ===== SAIR =====
+function sairApp(){
+  if(!confirm('Deseja sair do aplicativo?\n\nSeus dados estão salvos com segurança.'))return;
+  const splash=document.getElementById('splash');
+  splash.style.display='flex';
+  splash.style.transition='none';
+  splash.style.opacity='1';
+  splash.style.transform='none';
+  const sub=splash.querySelector('.splash-sub');
+  if(sub)sub.textContent='Até logo! 👋';
+  const fill=splash.querySelector('.splash-fill');
+  if(fill){fill.style.animation='none';fill.style.width='100%';}
+  setTimeout(()=>{
+    if(window.history.length>1){window.history.back();}
+    else{
+      try{window.close();}catch(e){}
+      window.location.href='about:blank';
+    }
+  },900);
+}
 </script>
 </body>
 </html>
